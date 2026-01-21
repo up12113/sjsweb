@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SJS Snack — Basreng & Keripik</title>
+  <meta name="description"
+    content="UMKM SJS Snack menjual makanan ringan seperti basreng, keripik, dan camilan lainnya. Pesan cepat via WhatsApp." />
+
+  <!-- FONT BARU -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- LEAFLET MAPS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="floating-snacks" aria-hidden="true" id="snackBg"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#beranda" aria-label="SJS Snack" data-slide="beranda">
+        <div class="logo" aria-hidden="true">
+          <img src="sjs snack.png" alt="SJS Snack">
+        </div>
+        <div>
+          <div style="font-size:14px; line-height:1;">SJS Snack</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:900;">Basreng • Keripik • Camilan</div>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul id="navLinks">
+          <li><a href="#beranda" class="active" data-slide="beranda">Beranda</a></li>
+          <li><a href="#produk" data-slide="produk">Produk</a></li>
+          <li><a href="#lokasi" data-slide="lokasi">Maps &amp; Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a class="btn" href="#produk" data-slide="produk">🍘 Lihat Produk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SLIDE 1: BERANDA + TENTANG + KENAPA -->
+    <section id="beranda" class="hero slide active-slide">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="hero-inner">
+
+            <div class="hero-split">
+              <!-- KIRI: teks -->
+              <div class="hero-left">
+                <div>
+                  <span class="chip"><span class="dot"></span> UMKM Lokal • Rasa Juara • Harga Bersahabat</span>
+                  <h1>Camilan Renyah, <span style="color:var(--brand)">Rasa Nendang</span>.</h1>
+
+                  <!-- paragraf hero rapi & lebih panjang ke bawah -->
+                  <p class="lead">
+                    <b>SJS Snack</b> menyediakan basreng, keripik, dan camilan lain dengan rasa konsisten,
+                    kemasan rapi, dan proses yang higienis. Pesan cepat, tinggal chat WhatsApp.
+                  </p>
+
+                  <p class="lead">
+                    Cocok buat camilan harian, teman nonton atau begadang, sampai oleh-oleh ringan untuk
+                    keluarga dan tetangga. Varian rasanya banyak: dari yang gurih santai sampai pedas
+                    nendang tapi tetap bikin nagih.
+                  </p>
+
+                  <p class="lead">
+                    Bisa pesan eceran maupun partai banyak untuk acara, arisan, meeting kantor, atau
+                    dijual lagi. Tinggal pilih produknya, kirim pesan, kami bantu hitung total dan ongkirnya.
+                  </p>
+                </div>
+
+                <div class="hero-actions">
+                  <a class="btn primary" href="#produk" data-slide="produk">🍘 Lihat Produk</a>
+                  <a class="btn" href="#lokasi" data-slide="lokasi">📍 Maps &amp; Kontak</a>
+                </div>
+              </div>
+
+              <!-- KANAN: foto + bubble -->
+              <div class="hero-right">
+                <div class="hero-media">
+                  <img src="sjs snack poto.jpeg" alt="Produk SJS Snack">
+                  <span class="hero-badge">🔥 Produk Favorit</span>
+                </div>
+
+                <div class="metrics" aria-label="Keunggulan">
+                  <div class="metric"><b>Fresh</b><span>Produksi berkala</span></div>
+                  <div class="metric"><b>Renyah</b><span>Tekstur &amp; bumbu pas</span></div>
+                  <div class="metric"><b>Fast Order</b><span>Langsung via WhatsApp</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Tentang Kami (digabung di beranda) -->
+      <section id="tentang">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Tentang Kami</h2>
+              <p>
+                SJS Snack adalah UMKM yang bergerak di bidang makanan ringan: basreng, keripik, dan camilan lain
+                dengan varian rasa yang kekinian.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid3">
+            <div class="card">
+              <h3>Visi</h3>
+              <p class="muted">Menjadi distributor snack yang profesional, terpercaya, dan berdaya saing tinggi dengan
+                jaringan distribusi yang luas, mampu menjangkau berbagai segmen pasar, serta berkembang secara
+                berkelanjutan melalui pembukaan cabang di berbagai daerah guna mendukung pertumbuhan usaha dan kepuasan
+                pelanggan.</p>
+            </div>
+            <div class="card">
+              <h3>Misi</h3>
+              <p class="muted">Menyediakan dan mendistribusikan produk snack berkualitas secara konsisten.Memberikan
+                pelayanan distribusi yang tepat waktu dan profesional.Memanfaatkan teknologi digital untuk mendukung
+                pengembangan usaha.Mengembangkan jaringan distribusi dan membuka cabang baru secara bertahap.</p>
+            </div>
+            <div class="card">
+              <h3>Kerja Sama</h3>
+              <p class="muted">Kami membuka peluang kerja sama bagi mitra distributor, reseller, dan agen untuk
+                bersama-sama mengembangkan jaringan distribusi produk snack berkualitas. Dengan dukungan sistem yang
+                profesional, pelayanan tepat waktu, dan pemanfaatan teknologi digital, kami berkomitmen menciptakan
+                kerja sama yang berkelanjutan dan saling menguntungkan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kenapa SJS -->
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Kenapa SJS Snack?</h2>
+              <p>Fokus pada rasa, kualitas bahan, dan pengalaman beli yang gampang.</p>
+            </div>
+            <a class="btn" href="#lokasi" data-slide="lokasi">Butuh bantuan? →</a>
+          </div>
+
+          <div class="grid3">
+            <div class="card">
+              <div class="pill">Kualitas</div>
+              <h3>Rasa Konsisten</h3>
+              <p class="muted">Takaran bumbu stabil dan varian rasa jelas, cocok untuk langganan.</p>
+            </div>
+            <div class="card">
+              <div class="pill">Higienis</div>
+              <h3>Proses Rapi</h3>
+              <p class="muted">Pengolahan bersih dan pengemasan aman agar produk tetap fresh.</p>
+            </div>
+            <div class="card">
+              <div class="pill">Fleksibel</div>
+              <h3>Order Mudah</h3>
+              <p class="muted">Chat WhatsApp untuk pesan cepat, cocok untuk eceran maupun grosir.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- SLIDE 2: PRODUK + ONGKIR -->
+    <section id="produk" class="slide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Produk Unggulan</h2>
+            <p>Filter produk, hitung ongkir, lalu klik “Pesan” untuk langsung kirim ke WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- Ongkir -->
+        <div class="ongkir-wrap">
+          <div class="ongkir-card">
+            <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:6px;">
+              <h3 style="margin:0;">Hitung Ongkir per Km</h3>
+              <span class="pill" style="font-size:11px;">🚚 Estimasi ongkir untuk dikirim via WhatsApp</span>
+            </div>
+            <p class="muted" style="margin:0 0 14px;">
+              Isi tarif per km dan jarak (km). Jarak bisa kamu cek dulu di Google Maps, nanti tombol di kanan akan
+              otomatis pakai alamat yang kamu ketik.
+            </p>
+
+            <div class="ongkir-grid">
+              <!-- Kiri: Map & Kalkulator -->
+              <div style="grid-column: span 2;">
+                <div class="location-box">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                      <h4 style="margin:0;">📍 Cek Ongkir Otomatis</h4>
+                      <small class="muted">Gunakan lokasi kamu untuk hasil akurat.</small>
+                    </div>
+                    <button class="btn primary pulse-animation" id="btnGps" type="button">
+                      📍 Gunakan Lokasi Saya
+                    </button>
+                  </div>
+
+                  <div id="smartMap" class="smart-map"></div>
+                  <p class="muted" style="font-size:12px; margin-top:8px; text-align:center;">
+                    <i>Geser marker 🔴 di peta jika posisi kurang pas.</i>
+                  </p>
+
+                  <!-- Hidden Inputs for logic -->
+                  <div class="ongkir-inline"
+                    style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);">
+                    <div style="flex:1;">
+                      <label for="jarakKm">Jarak Terdeteksi (km)</label>
+                      <input id="jarakKm" class="ongkir-input" type="number" step="0.1" min="0" placeholder="0" readonly
+                        style="background:var(--bg2); cursor:not-allowed;" />
+                    </div>
+                    <div style="flex:1;">
+                      <label>Estimasi Ongkir</label>
+                      <div id="hasilOngkir"
+                        style="font-weight:900; font-size:18px; color:var(--brand); margin-top:10px;">Rp 0</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk -->
+        <div class="products-wrap">
+          <aside class="filters">
+            <div class="card">
+              <h3 style="margin:0 0 6px;">Filter</h3>
+              <p class="muted" style="margin:0 0 10px;">Biar cepat ketemu yang kamu suka.</p>
+
+              <label for="filterKategori">Kategori</label>
+              <select id="filterKategori">
+                <option value="all">Semua</option>
+                <option value="Basreng">Basreng</option>
+                <option value="Keripik">Keripik</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+
+              <label for="filterRasa">Level Rasa</label>
+              <select id="filterRasa">
+                <option value="all">Semua</option>
+                <option value="Original">Original</option>
+                <option value="Pedas">Pedas</option>
+                <option value="Balado">Balado</option>
+                <option value="BBQ">BBQ</option>
+              </select>
+
+              <label for="filterCari">Cari Produk</label>
+              <input id="filterCari" type="text" placeholder="ketik nama produk..." />
+
+              <p class="muted" style="font-size:12px; margin:12px 0 0;">
+                Tips: Klik “Detail” untuk info singkat.
+              </p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+            <div class="card" id="emptyState" style="display:none; margin-top:14px;">
+              <b>Produk tidak ditemukan.</b>
+              <p class="muted" style="margin:6px 0 0;">Coba ubah filter atau kata kunci pencarian.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: MAPS & KONTAK (GABUNG) -->
+    <section id="lokasi" class="slide">
+      <div class="container">
+        <div class="section-head" id="maps">
+          <div>
+            <h2>Maps &amp; Kontak</h2>
+            <p>Lokasi SJS Snack dan form pemesanan / media sosial dalam satu halaman.</p>
+          </div>
+        </div>
+
+        <div class="map-grid">
+          <iframe class="map-embed" title="Lokasi SJS Snack" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=-5.374128,105.213898&z=18&output=embed">
+          </iframe>
+
+          <div class="card">
+            <h3>Jam Operasional</h3>
+            <p class="muted" style="margin-top:0">Silakan sesuaikan:</p>
+            <ul style="margin:0; padding-left:18px; color:var(--muted); line-height:1.8; font-weight:800;">
+              <li>Setiap Hari: 08.00–22.00</li>
+            </ul>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" id="btnOpenMaps" href="#" target="_blank" rel="noopener">Buka di Google Maps</a>
+              <a class="btn primary" id="waMaps" href="#" target="_blank" rel="noopener">Tanya Lokasi</a>
+            </div>
+
+            <div style="margin-top:12px;" class="muted">
+              <small><b>Alamat:</b> (SJS SNACK,JL.Kepayang,BKP BLOK Y,Kemiling Permai, Kec. Kemiling, Kota Bandar
+                Lampung, Lampung)</small><br />
+              <small><b>Catatan:</b> Bisa COD / pickup sesuai kesepakatan.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTAK di slide yang sama -->
+        <div class="section-head" id="kontak" style="margin-top:28px;">
+          <div>
+            <h2>Form Kontak & Media Sosial</h2>
+            <p>Kirim pesan lewat form (otomatis jadi WhatsApp) atau klik sosial media di bawah.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Form Pemesanan Cepat</h3>
+            <form class="form" id="orderForm">
+              <input id="nama" type="text" placeholder="Nama kamu" required />
+              <input id="alamat" type="text" placeholder="Alamat / kecamatan (opsional)" />
+              <textarea id="pesan" placeholder="Tulis pesanan kamu. Contoh: Basreng Pedas 2 pcs, Keripik Balado 1 pcs"
+                required></textarea>
+              <button class="btn primary" type="submit">Kirim ke WhatsApp</button>
+              <small class="muted">Dengan klik tombol ini, pesan akan terbuka di WhatsApp.</small>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Info Kontak</h3>
+            <p class="muted" style="margin-top:0">
+              Untuk pemesanan grosir/reseller atau pertanyaan produk, hubungi kami:
+            </p>
+
+            <div style="display:grid; gap:8px;">
+              <div class="pill">📞 WhatsApp: <b id="waNumberText" style="margin-left:6px;">+62 857-8392-4151</b></div>
+              <div class="pill">✉️ Email: <b style="margin-left:6px;">sjs.snack@email.com</b></div>
+              <div class="pill">📦 Pengiriman: <b style="margin-left:6px;">Kurir / COD / Pickup</b></div>
+            </div>
+
+            <div class="socials" aria-label="Sosial media">
+              <a class="btn" id="igLink" href="#" target="_blank" rel="noopener">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="6" fill="#E1306C"></rect>
+                  <circle cx="12" cy="12" r="5" fill="none" stroke="#ffffff" stroke-width="2"></circle>
+                  <circle cx="17" cy="7" r="1.3" fill="#ffffff"></circle>
+                </svg>
+                <span>Instagram</span>
+              </a>
+
+              <a class="btn" id="ttLink" href="#" target="_blank" rel="noopener">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="6" fill="#000000"></rect>
+                  <path fill="#ffffff"
+                    d="M15.8 9.1c-.9-.3-1.7-.9-2.2-1.7V8c0 1.9-1.5 3.4-3.4 3.4-.4 0-.7-.1-1.1-.2v2.1c.3-.1.7-.2 1.1-.2 1.9 0 3.4 1.5 3.4 3.4v.4h2v-3.7c.8.6 1.7 1 2.7 1.1v-2.1c-.7-.1-1.4-.4-2-.8-.8-.5-1.3-1.2-1.5-1.7z">
+                  </path>
+                </svg>
+                <span>TikTok</span>
+              </a>
+
+              <a class="btn" id="fbLink" href="#" target="_blank" rel="noopener">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="#1877F2"></circle>
+                  <path fill="#ffffff"
+                    d="M13 11h2.1V9H13V8.2c0-.6.3-.9.9-.9H15V5.4h-1.4C11.8 5.4 11 6.6 11 8.1V9H9v2h2v5h2v-5z">
+                  </path>
+                </svg>
+                <span>Facebook</span>
+              </a>
+            </div>
+
+            <div style="margin-top:12px;">
+              <a class="btn primary" href="#produk" data-slide="produk">Lihat Produk Lagi →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div>
+          <b style="color:var(--text)">SJS Snack</b>
+          <div style="font-size:12px; margin-top:6px;">© <span id="year"></span> • UMKM makanan ringan • HTML/CSS/JS
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="#produk" data-slide="produk">Produk</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KERANJANG -->
+  <button id="cartFloatBtn" class="cart-btn-float" aria-label="Lihat Keranjang">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path
+        d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7-2h7a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-1-2H5.6L4.2 3H2v2h1.4l3.6 13a2 2 0 0 0 2 2z">
+      </path>
+    </svg>
+    <div class="cart-count" id="cartCount">0</div>
+  </button>
+
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-panel">
+      <div class="cart-header">
+        <h3>Keranjang</h3>
+        <button class="cart-close" id="cartClose">×</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- items -->
+      </div>
+      <div class="cart-footer">
+
+        <div class="cart-input-group">
+          <label>Nama Pemesan</label>
+          <input type="text" id="cartName" class="cart-input" placeholder="Tulis nama kamu..." />
+        </div>
+        <div class="cart-input-group">
+          <label>Alamat Pengiriman (Otomatis)</label>
+          <textarea id="cartAddress" class="cart-input" placeholder="Alamat akan muncul otomatis dari peta..." rows="2"
+            style="resize:none;"></textarea>
+        </div>
+        <div class="cart-input-group">
+          <label>Jarak (km) — Cek di Peta</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="cartDist" class="cart-input" placeholder="0" min="0" step="0.1" />
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--line); margin:4px 0;"></div>
+
+        <div class="cart-summary">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rp 0</span>
+        </div>
+        <div class="cart-summary" id="cartOngkirRow">
+          <span>Ongkir</span>
+          <span id="cartOngkirVal">Rp 0</span>
+        </div>
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">Rp 0</span>
+        </div>
+        <button class="btn primary" style="width:100%" id="btnCheckout">
+          Checkout ke WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
